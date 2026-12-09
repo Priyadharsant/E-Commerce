@@ -5,6 +5,7 @@ import { logError } from "../../utils/errorHandler";
 import Header from "../Header";
 import CartCard from "./CartCard";
 import Pop from "../Popup";
+import PaymentModal from "../PaymentModal";
 import { useAuth } from "../Authorization/auth.js";
 
 function Cart() {
@@ -14,6 +15,7 @@ function Cart() {
     const [carts, setCarts] = useState([]);
     const [success, setSuccess] = useState(false);
     const [Popdata, setPopdata] = useState({})
+    const [showPaymentModal, setShowPaymentModal] = useState(false);
 
     const [amountDetail, setAmountDetail] = useState({
         items: 0,
@@ -148,7 +150,10 @@ function Cart() {
                                 <p>₹{amountDetail.totalPrice}</p>
                             </div>
 
-                            <button className="BuyBtn">
+                            <button
+                                className="BuyBtn"
+                                onClick={() => setShowPaymentModal(true)}
+                            >
                                 Buy
                             </button>
 
@@ -169,6 +174,15 @@ function Cart() {
             >
                 Print
             </button>
+
+            <PaymentModal
+                open={showPaymentModal}
+                items={carts}
+                displayAmount={amountDetail.totalPrice}
+                user={user}
+                onClose={() => setShowPaymentModal(false)}
+                PopUp={popFunc}
+            />
 
             <Pop success={success} Popdata={Popdata} />
         </>

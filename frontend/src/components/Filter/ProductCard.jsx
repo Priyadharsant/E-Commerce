@@ -1,6 +1,8 @@
 import React from "react";
 import { logError, userMessageFromError } from "../../utils/errorHandler";
 import useInView from "../../hooks/useInView";
+import PaymentModal from "../PaymentModal";
+import { useAuth } from "../Authorization/auth.js";
 
 /* ✅ STORAGE KEY */
 const CART_KEY = "cart";
@@ -41,7 +43,9 @@ function ProductCard({
     PopUp
 }) {
 
+    const { user } = useAuth();
     const [ref, inView] = useInView({ once: true });
+    const [showPaymentModal, setShowPaymentModal] = React.useState(false);
     const [apiError, setApiError] = React.useState("");
 
     /* ---------- ADD TO CART ---------- */
@@ -125,12 +129,29 @@ function ProductCard({
                 )}
             </div>
 
-            <button
-                onClick={handleClick}
-                className="ProductCartBtn"
-            >
-                Add to Cart
-            </button>
+            <div className="ProductCardActions">
+                <button
+                    onClick={handleClick}
+                    className="ProductCartBtn"
+                >
+                    Add to Cart
+                </button>
+                <button
+                    onClick={() => setShowPaymentModal(true)}
+                    className="BuyNowBtn"
+                >
+                    Buy Now
+                </button>
+            </div>
+
+            <PaymentModal
+                open={showPaymentModal}
+                items={[{ slug, title, price: Number(price), quantity: 1 }]}
+                displayAmount={Number(price)}
+                user={user}
+                onClose={() => setShowPaymentModal(false)}
+                PopUp={PopUp}
+            />
         </div>
     );
 }

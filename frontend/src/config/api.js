@@ -1,4 +1,4 @@
-const API_BASE =  ("https://e-commerce-voig.onrender.com/api"|| "").replace(/\/$/, "");
+const API_BASE = (process.env.REACT_APP_API_URL || "https://e-commerce-voig.onrender.com/api").replace(/\/$/, "");
 
 const apiUrl = (path = "") => {
     if (!path) return API_BASE;
@@ -23,6 +23,8 @@ const ENDPOINTS = {
     PENDING_PRODUCTS: "/addProduct/pending",
     APPROVE_PRODUCT: "/addProduct/approve",
     REJECT_PRODUCT: "/addProduct/reject",
+    CREATE_ORDER: "/create-order",
+    VERIFY_PAYMENT: "/verify-payment",
 };
 
 export { API_BASE, apiUrl, ENDPOINTS };

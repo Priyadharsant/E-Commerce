@@ -2,6 +2,7 @@ import React from "react";
 import { logError, userMessageFromError } from "../../utils/errorHandler";
 import useInView from "../../hooks/useInView";
 import ConfirmModal from "../ConfirmModal";
+import PaymentModal from "../PaymentModal";
 import { apiUrl } from "../../config/api";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Authorization/auth.js";
@@ -47,6 +48,7 @@ function ProductCard({
     const { user } = useAuth();
 
     const [showConfirm, setShowConfirm] = React.useState(false);
+    const [showPaymentModal, setShowPaymentModal] = React.useState(false);
     const [apiError, setApiError] = React.useState("");
 
     const [ref, inView] = useInView({ once: true });
@@ -169,12 +171,29 @@ function ProductCard({
                 )}
             </div>
 
-            <button
-                onClick={handleClick}
-                className="ProductCartBtn"
-            >
-                Add to Cart
-            </button>
+            <div className="ProductCardActions">
+                <button
+                    onClick={handleClick}
+                    className="ProductCartBtn"
+                >
+                    Add to Cart
+                </button>
+                <button
+                    onClick={() => setShowPaymentModal(true)}
+                    className="BuyNowBtn"
+                >
+                    Buy Now
+                </button>
+            </div>
+
+            <PaymentModal
+                open={showPaymentModal}
+                items={[{ slug, title, price: Number(price), quantity: 1 }]}
+                displayAmount={Number(price)}
+                user={user}
+                onClose={() => setShowPaymentModal(false)}
+                PopUp={PopUp}
+            />
 
             <ConfirmModal
                 open={showConfirm}

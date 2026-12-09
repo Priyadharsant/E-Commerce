@@ -1108,3 +1108,109 @@ form .error {
         transform: scale(1);
     }
 }
+
+
+/* ===== Product Card Actions & Buy Now ===== */
+
+.ProductCardActions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.BuyNowBtn {
+    width: fit-content;
+    align-self: center;
+    background: hsl(28, 100%, 54%);
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-weight: bolder;
+    border-radius: 500px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.BuyNowBtn:hover {
+    transform: scale(1.08);
+    background: hsl(28, 100%, 46%);
+}
+
+.BuyNowBtn:active {
+    transform: scale(0.92);
+}
+
+/* ===== Test Payment Modal ===== */
+
+.paymentNoticeBox {
+    width: 420px;
+    max-width: 92%;
+}
+
+.paymentModalTitle {
+    margin: 0 0 14px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.paymentWarningBanner {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.paymentSummaryDetails {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #374151;
+}
+
+.paymentSummaryDetails > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+}
+
+.paymentChargeRow {
+    border-top: 1px dashed #d1d5db;
+    margin-top: 6px;
+    padding-top: 8px !important;
+    font-weight: 700;
+    color: #065f46;
+}
+
+.paymentErrorText {
+    color: #dc2626 !important;
+    font-size: 14px !important;
+    margin-bottom: 14px !important;
+}
+
+.paymentProceedBtn {
+    background: #16a34a !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.paymentProceedBtn:hover:not(:disabled) {
+    background: #15803d !important;
+}
+
+.paymentProceedBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
